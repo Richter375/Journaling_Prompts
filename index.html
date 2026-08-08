@@ -17,198 +17,74 @@
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Georgia, "Times New Roman", serif;
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px;
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font-family: Georgia, "Times New Roman", serif; display: flex;
+      justify-content: center; padding: 24px 16px;
     }
-    main {
-      width: 100%;
-      max-width: 720px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    h1 {
-      text-align: center;
-      font-size: clamp(1.8rem, 5vw, 2.5rem);
-      font-weight: normal;
-      margin: 10px 0 0;
-    }
-    .subtitle {
-      text-align: center;
-      color: var(--muted);
-      font-family: Arial, sans-serif;
-      font-size: 0.9rem;
-      margin-top: -8px;
-    }
-    .prompt-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 30px 26px;
-      box-shadow: 0 3px 14px rgba(0,0,0,.05);
-    }
-    #prompt {
-      font-size: clamp(1.3rem, 4vw, 1.7rem);
-      line-height: 1.55;
-      text-align: center;
-      margin: 0;
-    }
-    textarea {
-      width: 100%;
-      min-height: 300px;
-      resize: vertical;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      background: #fff;
-      color: var(--text);
-      font: 1.05rem/1.6 Georgia, "Times New Roman", serif;
-      outline: none;
-    }
-    textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(95,117,98,.12);
-    }
-    .buttons {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    button {
-      border: 0;
-      border-radius: 999px;
-      padding: 13px 22px;
-      font: 600 0.95rem Arial, sans-serif;
-      cursor: pointer;
-      min-width: 140px;
-    }
-    #newPrompt {
-      background: var(--accent);
-      color: white;
-    }
+    main { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 18px; }
+    h1 { text-align: center; font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: normal; margin: 10px 0 0; }
+    .subtitle { text-align: center; color: var(--muted); font-family: Arial, sans-serif; font-size: .9rem; margin-top: -8px; }
+    .prompt-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px 26px; box-shadow: 0 3px 14px rgba(0,0,0,.05); }
+    #prompt { font-size: clamp(1.3rem, 4vw, 1.7rem); line-height: 1.55; text-align: center; margin: 0; }
+    textarea { width: 100%; min-height: 300px; resize: vertical; border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: #fff; color: var(--text); font: 1.05rem/1.6 Georgia, "Times New Roman", serif; outline: none; }
+    textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(95,117,98,.12); }
+    .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    button { border: 0; border-radius: 999px; padding: 13px 22px; font: 600 .95rem Arial, sans-serif; cursor: pointer; min-width: 140px; }
+    #newPrompt { background: var(--accent); color: white; }
     #newPrompt:hover { background: var(--accent-dark); }
-    #clear {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    #clear { background: transparent; color: var(--text); border: 1px solid var(--border); }
     #clear:hover { background: #eeece6; }
-    .privacy {
-      text-align: center;
-      color: var(--muted);
-      font: 0.78rem/1.4 Arial, sans-serif;
-      margin: 0 8px;
-    }
+    .privacy { text-align: center; color: var(--muted); font: .78rem/1.4 Arial, sans-serif; margin: 0 8px; }
   </style>
 </head>
 <body>
   <main>
     <h1>Journaling Prompt</h1>
     <div class="subtitle">Take a few quiet minutes to write.</div>
-
-    <section class="prompt-card" aria-live="polite">
-      <p id="prompt"></p>
-    </section>
-
+    <section class="prompt-card" aria-live="polite"><p id="prompt">Loading a prompt…</p></section>
     <div class="buttons">
       <button id="newPrompt" type="button">New Prompt</button>
       <button id="clear" type="button">Clear Writing</button>
     </div>
-
     <textarea id="writing" aria-label="Your writing" placeholder="Start writing here..."></textarea>
-
-    <p class="privacy">
-      Your writing is not submitted, saved, or recorded by this page.
-      Refreshing or leaving the page clears it.
-    </p>
+    <p class="privacy">Your writing is not submitted, saved, or recorded by this page. Refreshing or leaving the page clears it.</p>
   </main>
 
   <script>
-    const prompts = [
-  "How are you feeling in this moment?",
-  "What is something that you're grateful for today, and why?",
-  "Write down three things that you accomplished this week, no matter how small they may seem.",
-  "Write about a song that always comforts you. What do you like about it?",
-  "What is something that you did today that made you feel happy or proud?",
-  "What is something that you're struggling with right now, and what steps can you take to address it?",
-  "Where do you feel most happy and relaxed?",
-  "What is one part of your life that you won't trade for anything?",
-  "What is your idea of a happy life?",
-  "List 3 things that help you feel cozy and comfortable.",
-  "What is a little thing that you can do to take care of yourself?",
-  "Write about one positive change in your life from the last year.",
-  "Write a letter to yourself, reflecting on your strengths and the progress you've made recently.",
-  "Write down three things that you want to prioritize in your self-care routine this month.",
-  "What is something that you can do today to show yourself some love and kindness?",
-  "What is something that you're currently worrying about, and how can you reframe your thoughts to feel more positive and empowered?",
-  "What is something that you're struggling with right now, and how can you show yourself kindness and compassion in this moment?",
-  "What is something that you're afraid of or anxious about, and what steps can you take to address those feelings?",
-  "Write down three things that you're grateful for today.",
-  "What is something that you're looking forward to in the near future, and why does it bring you joy and excitement?",
-  "Reflect on a time when you overcame a difficult challenge, and write down what you learned from the experience.",
-  "What is a quality in yourself that has helped you through the years?",
-  "What do you wish other people knew about you?",
-  "List 5 things in your bedroom that you are grateful for.",
-  "Write down three things that you love about yourself, and why they are important to you.",
-  "Reflect on a time when you overcame a challenge or obstacle. What strengths and qualities did you draw upon, and how can you use them moving forward?",
-  "Write about a time when you felt proud of yourself or accomplished. What did you do to achieve that feeling, and how can you replicate it in other areas of your life?",
-  "What is one thing that you can do today to show yourself kindness and compassion?",
-  "Write down three things that you are grateful for in your life, and why they bring you positivity and joy.",
-  "What is one positive affirmation or mantra that you can repeat to yourself throughout the day to promote positivity and self-care?",
-  "Describe a place that feels particularly calming or peaceful to you.",
-  "Reflect on a time when you felt truly passionate or inspired.",
-  "Describe a moment in your life when you felt truly alive or present.",
-  "Reflect on a time when you felt a strong sense of purpose or meaning in your life.",
-  "Write about a time when you felt truly creative or innovative.",
-  "What makes you feel calm?",
-  "What makes you feel in control?",
-  "What makes you feel powerful?",
-  "How do you remind yourself that you're enough?",
-  "How do you calm your nerves in a difficult situation?",
-  "When do you feel happiest in your skin?",
-  "If you were stranded on a desert island, what are the one thing and the one person you would choose to have with you and why?",
-  "If you could relive an experience in your life, what would it be?",
-  "Do you prefer to read fiction or non-fiction? Why?",
-  "What do you love about your mind?",
-  "What do you love about your body?",
-  "What do you love about your personality?",
-  "What are the 5 things that your past self would love about your current self?",
-  "What is a challenge that you have overcome?"
-];
     const promptEl = document.getElementById("prompt");
     const writingEl = document.getElementById("writing");
     const newPromptBtn = document.getElementById("newPrompt");
     const clearBtn = document.getElementById("clear");
-
+    let prompts = [];
     let lastIndex = -1;
 
-    function showRandomPrompt() {
-      if (prompts.length === 0) return;
-      let index;
-      do {
-        index = Math.floor(Math.random() * prompts.length);
-      } while (prompts.length > 1 && index === lastIndex);
+    async function loadPrompts() {
+      try {
+        const response = await fetch("prompts.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Could not load prompts.json");
+        prompts = await response.json();
+        if (!Array.isArray(prompts) || prompts.length === 0) throw new Error("No prompts found.");
+        showRandomPrompt();
+      } catch (error) {
+        promptEl.textContent = "Unable to load prompts. Please check prompts.json.";
+        console.error(error);
+      }
+    }
 
+    function showRandomPrompt() {
+      if (!prompts.length) return;
+      let index;
+      do { index = Math.floor(Math.random() * prompts.length); }
+      while (prompts.length > 1 && index === lastIndex);
       lastIndex = index;
       promptEl.textContent = prompts[index];
     }
 
     newPromptBtn.addEventListener("click", showRandomPrompt);
-    clearBtn.addEventListener("click", () => {
-      writingEl.value = "";
-      writingEl.focus();
-    });
+    clearBtn.addEventListener("click", () => { writingEl.value = ""; writingEl.focus(); });
 
-    // Nothing is written to localStorage, cookies, a database, or a server.
-    // The text exists only in this page's textarea.
-    showRandomPrompt();
+    // No localStorage, cookies, database, form submission, or server recording.
+    loadPrompts();
   </script>
 </body>
 </html>
